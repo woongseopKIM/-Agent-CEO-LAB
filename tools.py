@@ -47,7 +47,7 @@ def calculate_budget(company_id: str, estimated_cost: int) -> dict:
     """예상 비용을 반영한 잔액과 집행 가능 여부를 계산한다."""
     # TODO(Q2): 예상 잔액과 집행 가능 여부를 계산하고 예산은 유지한다.
     if not valid_amount(estimated_cost):
-        return failure("INVALID_INPUT", "상 비용은 0 이상의 정수여야 합니다")
+        return failure("INVALID_INPUT", "예상 비용은 0 이상의 정수여야 합니다")
     data = load_data()
     company = find(data["companies"], company_id)
     if company is None:
@@ -56,7 +56,7 @@ def calculate_budget(company_id: str, estimated_cost: int) -> dict:
     return success(
         available_budget=company["available_budget"],
         estimated_cost=estimated_cost,
-        remaining_budhet=remaining,
+        remaining_budget=remaining,
         can_execute=remaining >=0,
     )
 
